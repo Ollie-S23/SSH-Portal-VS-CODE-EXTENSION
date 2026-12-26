@@ -1,0 +1,8 @@
+test/**
+scripts/**
+.vscode/**
+.gitignore
+dev-notes.md
+node_modules/cpu-features/**
+node_modules/nan/**
+**/*.map

@@ -1,0 +1,95 @@
+{
+	"name": "ssh-portal-vscode",
+	"displayName": "SSH Portal",
+	"description": "Sign in over SSH, then open the server's web pages, files and terminal inside VS Code.",
+	"version": "0.2.0",
+	"publisher": "Ollie-S23",
+	"license": "MIT",
+	"icon": "media/icon.png",
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/Ollie-S23/SSH-Portal-VS-CODE-EXTENSION.git"
+	},
+	"engines": {
+		"vscode": "^1.90.0"
+	},
+	"categories": [
+		"Other"
+	],
+	"main": "./src/extension.js",
+	"activationEvents": [
+		"onStartupFinished"
+	],
+	"extensionKind": [
+		"ui"
+	],
+	"capabilities": {
+		"untrustedWorkspaces": {
+			"supported": true
+		}
+	},
+	"contributes": {
+		"commands": [
+			{
+				"command": "sshPortal.open",
+				"title": "Open",
+				"category": "SSH Portal",
+				"icon": "$(remote)"
+			},
+			{
+				"command": "sshPortal.openConfig",
+				"title": "Edit config.yaml",
+				"category": "SSH Portal"
+			},
+			{
+				"command": "sshPortal.openDataFolder",
+				"title": "Open Data Folder",
+				"category": "SSH Portal"
+			}
+		],
+		"configuration": {
+			"title": "SSH Portal",
+			"properties": {
+				"sshPortal.dataFolder": {
+					"type": "string",
+					"default": "",
+					"scope": "application",
+					"markdownDescription": "Folder for saved connections, imported themes and `config.yaml`. Empty uses the extension's own folder. Set it to the desktop app's data folder to share saved connections with it."
+				}
+			}
+		},
+		"viewsContainers": {
+			"activitybar": [
+				{
+					"id": "sshPortal",
+					"title": "SSH Portal",
+					"icon": "media/sidebar.svg"
+				}
+			]
+		},
+		"views": {
+			"sshPortal": [
+				{
+					"id": "sshPortal.launcher",
+					"name": "SSH Portal"
+				}
+			]
+		},
+		"viewsWelcome": [
+			{
+				"view": "sshPortal.launcher",
+				"contents": "Sign in to a server, then use its web pages, files and terminal.\n[Open SSH Portal](command:sshPortal.open)\n[Edit config.yaml](command:sshPortal.openConfig)\n[Open Data Folder](command:sshPortal.openDataFolder)"
+			}
+		]
+	},
+	"scripts": {
+		"test": "node test/run.js",
+		"sync": "node scripts/sync-app.js",
+		"package": "npx -y @vscode/vsce package --allow-missing-repository"
+	},
+	"dependencies": {
+		"@xterm/addon-fit": "^0.11.0",
+		"@xterm/xterm": "^6.0.0",
+		"ssh2": "^1.17.0"
+	}
+}
